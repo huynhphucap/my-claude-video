@@ -391,7 +391,9 @@ const Cta: React.FC<{ product: Product }> = ({ product }) => {
           color: "white",
         }}
       >
-        <div style={{ fontSize: 58, fontWeight: 800 }}>📞 {product.phone}</div>
+        <div style={{ fontSize: 58, fontWeight: 800 }}>
+          💬 {product.contact}
+        </div>
         <div
           style={{
             marginTop: 20,

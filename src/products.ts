@@ -5,12 +5,12 @@ import { Product } from "./types";
  * Thêm sản phẩm mới: chép một mục bên dưới, đổi `id` (không dấu, không
  * khoảng trắng) và nội dung. Thông tin cửa hàng dùng chung ở SHOP.
  *
- * Các sản phẩm dưới đây là VÍ DỤ, giá và thông số chỉ để minh họa.
+ * Nồi cơm điện và bóng đèn là VÍ DỤ, giá và thông số chỉ để minh họa.
  */
 const SHOP = {
-  shopName: "Điện Nước Gia Dụng ABC",
-  phone: "0900 000 000",
-  address: "123 Đường ABC, Quận 1",
+  shopName: "Cửa hàng Kim Long",
+  contact: "Ib ngay page",
+  address: "Xã Lộc Ninh, Tây Ninh",
 };
 
 export const products: Product[] = [
@@ -48,19 +48,18 @@ export const products: Product[] = [
   },
   {
     ...SHOP,
-    id: "may-khoan",
+    id: "may-khoan-makita",
     category: "Dụng cụ",
-    name: "Máy khoan cầm tay 650W",
-    tagline: "Khoan tường, khoan gỗ, khoan sắt",
+    name: "Máy khoan Makita",
+    tagline: "Gọn nhẹ, khoan khỏe, bền bỉ",
+    image: "khoan-makita.png",
     emoji: "🛠️",
     features: [
-      { icon: "💪", text: "Động cơ 650W mạnh mẽ" },
-      { icon: "🔄", text: "Đảo chiều, chỉnh tốc độ" },
-      { icon: "🧰", text: "Kèm bộ mũi khoan" },
-      { icon: "✅", text: "Bảo hành 12 tháng" },
+      { icon: "🔧", text: "Đầu kẹp tự động, thay mũi nhanh" },
+      { icon: "✋", text: "Tay cầm bọc cao su, chống trơn" },
+      { icon: "🏗️", text: "Khoan gỗ, sắt, nhựa" },
     ],
-    price: "590.000đ",
-    oldPrice: "690.000đ",
-    color: "#2a7fde",
+    price: "Ib báo giá",
+    color: "#0097a7",
   },
 ];

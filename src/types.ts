@@ -23,8 +23,8 @@ export type Product = {
   price: string;
   /** Giá gốc (gạch ngang), để trống nếu không giảm giá */
   oldPrice?: string;
-  /** Số điện thoại / Zalo */
-  phone: string;
+  /** Cách liên hệ: số điện thoại, Zalo, hoặc "Ib ngay page" */
+  contact: string;
   /** Địa chỉ cửa hàng */
   address: string;
   /** Màu chủ đạo của video (mã màu) */
