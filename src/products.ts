@@ -11,14 +11,13 @@ const SHOP = {
   shopName: "Cửa hàng Kim Long",
   contact: "Ib ngay page",
   address: "Xã Lộc Ninh, Tây Ninh",
-  // Bỏ dấu // ở các dòng dưới và sửa cho đúng cửa hàng, để mọi video
-  // có thêm cảnh "Vì sao chọn Cửa hàng Kim Long":
-  // reasons: [
-  //   { icon: "✅", text: "Hàng chính hãng" },
-  //   { icon: "🛡️", text: "Bảo hành tận nơi" },
-  //   { icon: "🚚", text: "Giao hàng tận nhà" },
-  //   { icon: "💰", text: "Giá tốt nhất khu vực" },
-  // ],
+  // Cảnh "Vì sao chọn Cửa hàng Kim Long", dùng chung cho mọi video
+  reasons: [
+    { icon: "📦", text: "Nguồn gốc, xuất xứ rõ ràng" },
+    { icon: "🛡️", text: "Bảo hành minh bạch" },
+    { icon: "💬", text: "Tư vấn chọn thiết bị phù hợp" },
+    { icon: "🚚", text: "Giao hàng, hướng dẫn sử dụng" },
+  ],
 };
 
 export const products: Product[] = [
@@ -47,13 +46,6 @@ export const products: Product[] = [
       { icon: "🥟", text: "Hấp bánh, rau" },
       { icon: "🍲", text: "Hầm, nấu canh" },
     ],
-    // Ví dụ cảnh "Vì sao chọn" — chỉ để xem thử, chưa phải thông tin thật
-    reasons: [
-      { icon: "✅", text: "Hàng chính hãng" },
-      { icon: "🛡️", text: "Bảo hành tận nơi" },
-      { icon: "🚚", text: "Giao hàng tận nhà" },
-      { icon: "💰", text: "Giá tốt khu vực" },
-    ],
     price: "690.000đ",
     oldPrice: "850.000đ",
     color: "#e4572e",
@@ -77,14 +69,27 @@ export const products: Product[] = [
     ...SHOP,
     id: "may-khoan-makita",
     category: "Dụng cụ",
-    name: "Máy khoan Makita",
+    name: "Máy khoan Makita 6413",
     tagline: "Gọn nhẹ, khoan khỏe, bền bỉ",
     image: "khoan-makita.png",
     emoji: "🛠️",
     features: [
+      { icon: "⚡", text: "Công suất 450W mạnh mẽ" },
       { icon: "🔧", text: "Đầu kẹp tự động, thay mũi nhanh" },
       { icon: "✋", text: "Tay cầm bọc cao su, chống trơn" },
       { icon: "🏗️", text: "Khoan gỗ, sắt, nhựa" },
+    ],
+    specs: [
+      { label: "Model", value: "6413" },
+      { label: "Loại máy", value: "Khoan điện có dây" },
+      { label: "Công suất", value: "450W" },
+      { label: "Đầu kẹp", value: "1,5–10 mm" },
+      { label: "Khoan thép tối đa", value: "10 mm" },
+      { label: "Khoan gỗ tối đa", value: "25 mm" },
+      { label: "Tốc độ không tải", value: "0–3.400 vòng/phút" },
+      { label: "Trọng lượng", value: "1,3 kg" },
+      { label: "Dây điện", value: "2 m" },
+      { label: "Kích thước", value: "234 × 64 × 183 mm" },
     ],
     uses: [
       { icon: "🖼️", text: "Treo tranh, lắp kệ" },
@@ -92,7 +97,7 @@ export const products: Product[] = [
       { icon: "🔩", text: "Khoan sắt, tôn mỏng" },
       { icon: "🏠", text: "Sửa chữa trong nhà" },
     ],
-    price: "Ib báo giá",
+    price: "IB BÁO GIÁ",
     color: "#0097a7",
   },
 ];

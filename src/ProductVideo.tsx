@@ -497,18 +497,24 @@ const SpecRow: React.FC<{
         display: "flex",
         justifyContent: "space-between",
         gap: 40,
-        padding: "34px 44px",
+        padding: "32px 36px",
         background: striped
           ? "rgba(255,255,255,0.12)"
           : "rgba(255,255,255,0.05)",
         opacity: p,
         transform: `translateY(${(1 - p) * 40}px)`,
-        fontSize: 46,
+        fontSize: 42,
         color: "white",
       }}
     >
-      <div style={{ color: "rgba(255,255,255,0.75)" }}>{label}</div>
-      <div style={{ fontWeight: 800, textAlign: "right" }}>{value}</div>
+      <div style={{ color: "rgba(255,255,255,0.75)", whiteSpace: "nowrap" }}>
+        {label}
+      </div>
+      <div
+        style={{ fontWeight: 800, textAlign: "right", whiteSpace: "nowrap" }}
+      >
+        {value}
+      </div>
     </div>
   );
 };
