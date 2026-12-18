@@ -57,14 +57,14 @@ const Background: React.FC<{ color: string }> = ({ color }) => {
           key={i}
           style={{
             position: "absolute",
-            width: 700,
-            height: 700,
-            borderRadius: "50%",
-            background: color,
-            opacity: 0.25,
-            filter: "blur(120px)",
-            left: 190 + Math.sin(a + i * 2.1) * 350,
-            top: 500 + i * 450 + Math.cos(a * 0.8 + i) * 200,
+            // Gradient tròn thay cho filter blur: nhẹ hơn nhiều và không
+            // làm trình duyệt vẽ lỗi khung hình (gây chớp khi render)
+            width: 1100,
+            height: 1100,
+            background: `radial-gradient(circle, ${color} 0%, transparent 65%)`,
+            opacity: 0.35,
+            left: -10 + Math.sin(a + i * 2.1) * 350,
+            top: 300 + i * 450 + Math.cos(a * 0.8 + i) * 200,
           }}
         />
       ))}
