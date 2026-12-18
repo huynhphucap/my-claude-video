@@ -1,11 +1,13 @@
 # Video giới thiệu sản phẩm
 
 Mỗi sản phẩm (nồi cơm điện, bóng đèn, máy khoan, ống nước...) thành một video
-dọc 9:16, dài 15 giây, hợp với TikTok, Facebook Reels, YouTube Shorts, Zalo.
+dọc 9:16, dài 20-37 giây tùy lượng thông tin, hợp với TikTok, Facebook Reels, YouTube Shorts, Zalo.
 Tất cả dùng chung một mẫu, chỉ khác thông tin sản phẩm.
 
-Video gồm 4 cảnh: tên cửa hàng và tên sản phẩm → ảnh sản phẩm → điểm nổi bật
-→ giá và thông tin liên hệ.
+Các cảnh: tên cửa hàng và tên sản phẩm → ảnh sản phẩm → điểm nổi bật →
+thông số kỹ thuật (`specs`) → dùng cho việc gì (`uses`) → vì sao chọn cửa
+hàng (`reasons`) → giá và liên hệ. Ba cảnh có tên trong ngoặc là không bắt
+buộc: sản phẩm nào không điền thì video bỏ cảnh đó và ngắn lại.
 
 ## Thêm một sản phẩm
 

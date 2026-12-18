@@ -19,6 +19,12 @@ export type Product = {
   emoji: string;
   /** 3-4 tính năng nổi bật, mỗi dòng ngắn gọn */
   features: { icon: string; text: string }[];
+  /** Thông số kỹ thuật (không bắt buộc), ví dụ { label: "Công suất", value: "450W" } */
+  specs?: { label: string; value: string }[];
+  /** Dùng cho việc gì (không bắt buộc), nên 4 ô */
+  uses?: { icon: string; text: string }[];
+  /** Lý do chọn cửa hàng (không bắt buộc), nên 4 ô */
+  reasons?: { icon: string; text: string }[];
   /** Giá bán, ví dụ "890.000đ" */
   price: string;
   /** Giá gốc (gạch ngang), để trống nếu không giảm giá */

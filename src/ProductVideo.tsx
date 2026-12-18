@@ -17,13 +17,9 @@ const { fontFamily } = loadFont("normal", {
   subsets: ["vietnamese", "latin"],
 });
 
-// Mốc thời gian các cảnh (tính bằng frame, 30 frame = 1 giây)
 export const FPS = 30;
-const INTRO = { from: 0, len: 75 };
-const REVEAL = { from: 65, len: 125 };
-const FEATURES = { from: 180, len: 180 };
-const CTA = { from: 350, len: 100 };
-export const DURATION = CTA.from + CTA.len; // 450 frame = 15 giây
+
+type SceneProps = { product: Product; len: number };
 
 /** Mờ dần vào lúc bắt đầu và mờ dần ra lúc kết thúc một cảnh */
 const useFade = (len: number, fadeOut = true) => {
@@ -134,8 +130,8 @@ const Pill: React.FC<{ color: string; children: React.ReactNode }> = ({
   </div>
 );
 
-const Intro: React.FC<{ product: Product }> = ({ product }) => {
-  const op = useFade(INTRO.len);
+const Intro: React.FC<SceneProps> = ({ product, len }) => {
+  const op = useFade(len);
   const shop = usePop(0);
   const name = usePop(18, 10);
   return (
@@ -179,9 +175,9 @@ const Intro: React.FC<{ product: Product }> = ({ product }) => {
   );
 };
 
-const Reveal: React.FC<{ product: Product }> = ({ product }) => {
+const Reveal: React.FC<SceneProps> = ({ product, len }) => {
   const frame = useCurrentFrame();
-  const op = useFade(REVEAL.len);
+  const op = useFade(len);
   const pop = usePop(0, 9);
   const text = usePop(20);
   const float = Math.sin(frame / 12) * 15;
@@ -273,8 +269,8 @@ const FeatureRow: React.FC<{
   );
 };
 
-const Features: React.FC<{ product: Product }> = ({ product }) => {
-  const op = useFade(FEATURES.len);
+const Features: React.FC<SceneProps> = ({ product, len }) => {
+  const op = useFade(len);
   const head = usePop(0);
   return (
     <AbsoluteFill
@@ -328,7 +324,7 @@ const Features: React.FC<{ product: Product }> = ({ product }) => {
             key={f.text}
             icon={f.icon}
             text={f.text}
-            delay={15 + i * 22}
+            delay={15 + i * FEATURE_STEP}
             color={product.color}
           />
         ))}
@@ -337,9 +333,9 @@ const Features: React.FC<{ product: Product }> = ({ product }) => {
   );
 };
 
-const Cta: React.FC<{ product: Product }> = ({ product }) => {
+const Cta: React.FC<SceneProps> = ({ product, len }) => {
   const frame = useCurrentFrame();
-  const op = useFade(CTA.len, false);
+  const op = useFade(len, false);
   const price = usePop(5, 8);
   const info = usePop(25);
   const pulse = 1 + Math.sin(frame / 5) * 0.03;
@@ -411,22 +407,269 @@ const Cta: React.FC<{ product: Product }> = ({ product }) => {
   );
 };
 
+/** Tiêu đề chung cho các cảnh phụ */
+const SceneTitle: React.FC<{
+  color: string;
+  kicker: string;
+  title: string;
+}> = ({ color, kicker, title }) => {
+  const p = usePop(0);
+  return (
+    <div
+      style={{
+        textAlign: "center",
+        opacity: p,
+        transform: `translateY(${(1 - p) * -60}px)`,
+      }}
+    >
+      <div
+        style={{
+          fontSize: 40,
+          fontWeight: 600,
+          color,
+          textTransform: "uppercase",
+          letterSpacing: 3,
+          filter: "brightness(1.5)",
+        }}
+      >
+        {kicker}
+      </div>
+      <div
+        style={{
+          marginTop: 12,
+          fontSize: 76,
+          fontWeight: 800,
+          color: "white",
+          lineHeight: 1.15,
+        }}
+      >
+        {title}
+      </div>
+    </div>
+  );
+};
+
+/** Bảng thông số kỹ thuật */
+const Specs: React.FC<SceneProps> = ({ product, len }) => {
+  const op = useFade(len);
+  const specs = product.specs ?? [];
+  return (
+    <AbsoluteFill
+      style={{ opacity: op, padding: "120px 80px", justifyContent: "center" }}
+    >
+      <SceneTitle
+        color={product.color}
+        kicker="Thông số kỹ thuật"
+        title={product.name}
+      />
+      <div
+        style={{
+          marginTop: 80,
+          borderRadius: 36,
+          overflow: "hidden",
+          border: "2px solid rgba(255,255,255,0.18)",
+        }}
+      >
+        {specs.map((s, i) => (
+          <SpecRow
+            key={s.label}
+            label={s.label}
+            value={s.value}
+            delay={15 + i * SPEC_STEP}
+            striped={i % 2 === 0}
+          />
+        ))}
+      </div>
+    </AbsoluteFill>
+  );
+};
+
+const SpecRow: React.FC<{
+  label: string;
+  value: string;
+  delay: number;
+  striped: boolean;
+}> = ({ label, value, delay, striped }) => {
+  const p = usePop(delay, 16);
+  return (
+    <div
+      style={{
+        display: "flex",
+        justifyContent: "space-between",
+        gap: 40,
+        padding: "34px 44px",
+        background: striped
+          ? "rgba(255,255,255,0.12)"
+          : "rgba(255,255,255,0.05)",
+        opacity: p,
+        transform: `translateY(${(1 - p) * 40}px)`,
+        fontSize: 46,
+        color: "white",
+      }}
+    >
+      <div style={{ color: "rgba(255,255,255,0.75)" }}>{label}</div>
+      <div style={{ fontWeight: 800, textAlign: "right" }}>{value}</div>
+    </div>
+  );
+};
+
+/** Lưới ô "Dùng cho" hoặc "Vì sao chọn cửa hàng" */
+const IconGrid: React.FC<{
+  items: { icon: string; text: string }[];
+  color: string;
+}> = ({ items, color }) => (
+  <div
+    style={{
+      marginTop: 90,
+      display: "grid",
+      gridTemplateColumns: "1fr 1fr",
+      gap: 40,
+    }}
+  >
+    {items.map((it, i) => (
+      <GridCell
+        key={it.text}
+        {...it}
+        color={color}
+        delay={15 + i * GRID_STEP}
+      />
+    ))}
+  </div>
+);
+
+const GridCell: React.FC<{
+  icon: string;
+  text: string;
+  color: string;
+  delay: number;
+}> = ({ icon, text, color, delay }) => {
+  const p = usePop(delay, 10);
+  return (
+    <div
+      style={{
+        background: "rgba(255,255,255,0.1)",
+        border: "2px solid rgba(255,255,255,0.18)",
+        borderTop: `12px solid ${color}`,
+        borderRadius: 36,
+        padding: "50px 30px",
+        textAlign: "center",
+        opacity: p,
+        transform: `scale(${0.7 + p * 0.3})`,
+      }}
+    >
+      <div style={{ fontSize: 110 }}>{icon}</div>
+      <div
+        style={{
+          marginTop: 20,
+          fontSize: 44,
+          fontWeight: 600,
+          color: "white",
+          lineHeight: 1.25,
+        }}
+      >
+        {text}
+      </div>
+    </div>
+  );
+};
+
+const Uses: React.FC<SceneProps> = ({ product, len }) => {
+  const op = useFade(len);
+  return (
+    <AbsoluteFill
+      style={{ opacity: op, padding: "120px 80px", justifyContent: "center" }}
+    >
+      <SceneTitle
+        color={product.color}
+        kicker="Phù hợp cho"
+        title="Dùng được nhiều việc"
+      />
+      <IconGrid items={product.uses ?? []} color={product.color} />
+    </AbsoluteFill>
+  );
+};
+
+const Reasons: React.FC<SceneProps> = ({ product, len }) => {
+  const op = useFade(len);
+  return (
+    <AbsoluteFill
+      style={{ opacity: op, padding: "120px 80px", justifyContent: "center" }}
+    >
+      <SceneTitle
+        color={product.color}
+        kicker="Vì sao chọn"
+        title={product.shopName}
+      />
+      <IconGrid items={product.reasons ?? []} color={product.color} />
+    </AbsoluteFill>
+  );
+};
+
+// ---- Thời lượng các cảnh (30 frame = 1 giây) ----
+const FEATURE_STEP = 40; // mỗi tính năng hiện cách nhau 1,3 giây
+const SPEC_STEP = 20;
+const GRID_STEP = 18;
+const OVERLAP = 10; // các cảnh gối lên nhau 1/3 giây khi chuyển
+
+type Scene = { key: string; len: number; Component: React.FC<SceneProps> };
+
+/**
+ * Danh sách cảnh của một sản phẩm. Cảnh nào không có dữ liệu
+ * (specs, uses, reasons) thì bỏ qua, nên video dài ngắn tùy sản phẩm.
+ */
+const buildScenes = (p: Product): Scene[] => {
+  const scenes: Scene[] = [
+    { key: "intro", len: 90, Component: Intro },
+    { key: "reveal", len: 150, Component: Reveal },
+    {
+      key: "features",
+      len: 90 + p.features.length * FEATURE_STEP,
+      Component: Features,
+    },
+  ];
+  if (p.specs?.length) {
+    scenes.push({
+      key: "specs",
+      len: 105 + p.specs.length * SPEC_STEP,
+      Component: Specs,
+    });
+  }
+  if (p.uses?.length) {
+    scenes.push({
+      key: "uses",
+      len: 100 + p.uses.length * GRID_STEP,
+      Component: Uses,
+    });
+  }
+  if (p.reasons?.length) {
+    scenes.push({
+      key: "reasons",
+      len: 100 + p.reasons.length * GRID_STEP,
+      Component: Reasons,
+    });
+  }
+  scenes.push({ key: "cta", len: 150, Component: Cta });
+  return scenes;
+};
+
+/** Tổng thời lượng video (frame) */
+export const getDuration = (p: Product) =>
+  buildScenes(p).reduce((sum, s) => sum + s.len - OVERLAP, OVERLAP);
+
 export const ProductVideo: React.FC<{ product: Product }> = ({ product }) => {
+  let from = 0;
   return (
     <AbsoluteFill style={{ fontFamily }}>
       <Background color={product.color} />
-      <Sequence from={INTRO.from} durationInFrames={INTRO.len}>
-        <Intro product={product} />
-      </Sequence>
-      <Sequence from={REVEAL.from} durationInFrames={REVEAL.len}>
-        <Reveal product={product} />
-      </Sequence>
-      <Sequence from={FEATURES.from} durationInFrames={FEATURES.len}>
-        <Features product={product} />
-      </Sequence>
-      <Sequence from={CTA.from} durationInFrames={CTA.len}>
-        <Cta product={product} />
-      </Sequence>
+      {buildScenes(product).map(({ key, len, Component }) => {
+        const start = from;
+        from += len - OVERLAP;
+        return (
+          <Sequence key={key} from={start} durationInFrames={len}>
+            <Component product={product} len={len} />
+          </Sequence>
+        );
+      })}
     </AbsoluteFill>
   );
 };

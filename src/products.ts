@@ -11,6 +11,14 @@ const SHOP = {
   shopName: "Cửa hàng Kim Long",
   contact: "Ib ngay page",
   address: "Xã Lộc Ninh, Tây Ninh",
+  // Bỏ dấu // ở các dòng dưới và sửa cho đúng cửa hàng, để mọi video
+  // có thêm cảnh "Vì sao chọn Cửa hàng Kim Long":
+  // reasons: [
+  //   { icon: "✅", text: "Hàng chính hãng" },
+  //   { icon: "🛡️", text: "Bảo hành tận nơi" },
+  //   { icon: "🚚", text: "Giao hàng tận nhà" },
+  //   { icon: "💰", text: "Giá tốt nhất khu vực" },
+  // ],
 };
 
 export const products: Product[] = [
@@ -26,6 +34,25 @@ export const products: Product[] = [
       { icon: "🛡️", text: "Lòng nồi chống dính" },
       { icon: "⏰", text: "Giữ ấm tự động 12 giờ" },
       { icon: "🏠", text: "Phù hợp gia đình 4-6 người" },
+    ],
+    specs: [
+      { label: "Dung tích", value: "1.8 lít" },
+      { label: "Công suất", value: "700W" },
+      { label: "Lòng nồi", value: "Hợp kim chống dính" },
+      { label: "Bảo hành", value: "12 tháng" },
+    ],
+    uses: [
+      { icon: "🍚", text: "Nấu cơm" },
+      { icon: "🥣", text: "Nấu cháo" },
+      { icon: "🥟", text: "Hấp bánh, rau" },
+      { icon: "🍲", text: "Hầm, nấu canh" },
+    ],
+    // Ví dụ cảnh "Vì sao chọn" — chỉ để xem thử, chưa phải thông tin thật
+    reasons: [
+      { icon: "✅", text: "Hàng chính hãng" },
+      { icon: "🛡️", text: "Bảo hành tận nơi" },
+      { icon: "🚚", text: "Giao hàng tận nhà" },
+      { icon: "💰", text: "Giá tốt khu vực" },
     ],
     price: "690.000đ",
     oldPrice: "850.000đ",
@@ -58,6 +85,12 @@ export const products: Product[] = [
       { icon: "🔧", text: "Đầu kẹp tự động, thay mũi nhanh" },
       { icon: "✋", text: "Tay cầm bọc cao su, chống trơn" },
       { icon: "🏗️", text: "Khoan gỗ, sắt, nhựa" },
+    ],
+    uses: [
+      { icon: "🖼️", text: "Treo tranh, lắp kệ" },
+      { icon: "🪑", text: "Đóng, sửa đồ gỗ" },
+      { icon: "🔩", text: "Khoan sắt, tôn mỏng" },
+      { icon: "🏠", text: "Sửa chữa trong nhà" },
     ],
     price: "Ib báo giá",
     color: "#0097a7",

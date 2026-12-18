@@ -1,9 +1,9 @@
 import { Composition } from "remotion";
-import { DURATION, FPS, ProductVideo } from "./ProductVideo";
+import { FPS, getDuration, ProductVideo } from "./ProductVideo";
 import { products } from "./products";
 
 // Mỗi sản phẩm trong src/products.ts thành một video dọc 9:16 (1080x1920),
-// hợp với TikTok, Facebook Reels, YouTube Shorts, Zalo.
+// dài 20-35 giây tùy lượng thông tin, hợp với TikTok, Facebook Reels, YouTube Shorts, Zalo.
 export const RemotionRoot: React.FC = () => {
   return (
     <>
@@ -12,7 +12,7 @@ export const RemotionRoot: React.FC = () => {
           key={product.id}
           id={product.id}
           component={ProductVideo}
-          durationInFrames={DURATION}
+          durationInFrames={getDuration(product)}
           fps={FPS}
           width={1080}
           height={1920}
