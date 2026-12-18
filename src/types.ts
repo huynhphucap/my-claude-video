@@ -33,6 +33,11 @@ export type Product = {
   contact: string;
   /** Địa chỉ cửa hàng */
   address: string;
+  /**
+   * Nhạc nền: tên file trong public/music/, ví dụ "soi-dong.mp3".
+   * Để trống thì video không có nhạc.
+   */
+  music?: string;
   /** Màu chủ đạo của video (mã màu) */
   color: string;
 };

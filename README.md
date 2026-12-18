@@ -30,3 +30,15 @@ npm run render:all   # render tất cả sản phẩm ra thư mục out/
 ```
 
 Mẫu video nằm ở `src/ProductVideo.tsx` (thời lượng từng cảnh ở đầu file).
+
+## Nhạc nền
+
+Mọi video dùng chung bài `public/music/soi-dong.mp3`: nhạc sôi động 124 BPM,
+do `scripts/make-music.py` tự soạn nên không vướng bản quyền. Chạy lại
+`python3 scripts/make-music.py` (cần `numpy` và `ffmpeg`) sau khi đổi `BPM`,
+`SEED` hay vòng hợp âm để ra bài khác.
+
+Muốn dùng bài khác: chép file mp3 vào `public/music/`, rồi sửa `music` trong
+`SHOP` (cho mọi video) hoặc ghi `music` riêng cho một sản phẩm. Chỉ dùng
+nhạc bạn có quyền sử dụng (nhạc miễn phí bản quyền hoặc đã mua), vì
+TikTok/Facebook có thể tắt tiếng hoặc gỡ video dùng nhạc có bản quyền.

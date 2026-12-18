@@ -1,4 +1,5 @@
 import { loadFont } from "@remotion/google-fonts/BeVietnamPro";
+import { Audio } from "@remotion/media";
 import React from "react";
 import {
   AbsoluteFill,
@@ -662,11 +663,34 @@ const buildScenes = (p: Product): Scene[] => {
 export const getDuration = (p: Product) =>
   buildScenes(p).reduce((sum, s) => sum + s.len - OVERLAP, OVERLAP);
 
+/** Nhạc nền: to dần lúc mở đầu, nhỏ dần ở 1,5 giây cuối */
+const Music: React.FC<{ file: string }> = ({ file }) => {
+  const { durationInFrames, fps } = useVideoConfig();
+  return (
+    <Audio
+      src={staticFile(`music/${file}`)}
+      loop
+      volume={(f) =>
+        MUSIC_VOLUME *
+        interpolate(
+          f,
+          [0, fps * 0.5, durationInFrames - fps * 1.5, durationInFrames],
+          [0, 1, 1, 0],
+          { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+        )
+      }
+    />
+  );
+};
+
+const MUSIC_VOLUME = 0.7;
+
 export const ProductVideo: React.FC<{ product: Product }> = ({ product }) => {
   let from = 0;
   return (
     <AbsoluteFill style={{ fontFamily }}>
       <Background color={product.color} />
+      {product.music ? <Music file={product.music} /> : null}
       {buildScenes(product).map(({ key, len, Component }) => {
         const start = from;
         from += len - OVERLAP;

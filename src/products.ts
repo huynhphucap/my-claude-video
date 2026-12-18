@@ -11,6 +11,9 @@ const SHOP = {
   shopName: "Cửa hàng Kim Long",
   contact: "Ib ngay page",
   address: "Xã Lộc Ninh, Tây Ninh",
+  // Nhạc nền dùng chung (public/music/). Muốn đổi bài: chép file mp3 vào
+  // public/music/ rồi sửa tên ở đây, hoặc ghi `music` riêng cho từng sản phẩm.
+  music: "soi-dong.mp3",
   // Cảnh "Vì sao chọn Cửa hàng Kim Long", dùng chung cho mọi video
   reasons: [
     { icon: "📦", text: "Nguồn gốc, xuất xứ rõ ràng" },
