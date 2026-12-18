@@ -1,7 +1,7 @@
 {
-  "name": "rv",
+  "name": "my-claude-video",
   "version": "1.0.0",
-  "description": "My Remotion video",
+  "description": "Video giới thiệu sản phẩm điện, nước, gia dụng",
   "repository": {},
   "license": "UNLICENSED",
   "engines": {
@@ -10,6 +10,7 @@
   "private": true,
   "dependencies": {
     "@remotion/cli": "4.0.550",
+    "@remotion/google-fonts": "^4.0.550",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "remotion": "4.0.550"
@@ -26,7 +27,9 @@
     "dev": "remotion studio",
     "build": "remotion bundle",
     "upgrade": "remotion upgrade",
-    "lint": "eslint src && tsc"
+    "lint": "eslint src && tsc",
+    "render": "remotion render",
+    "render:all": "node scripts/render-all.mjs"
   },
   "allowScripts": {
     "esbuild": false

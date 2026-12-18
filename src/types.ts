@@ -1,0 +1,32 @@
+export type Product = {
+  /** Mã dùng để render: npx remotion render <id> */
+  id: string;
+  /** Tên cửa hàng hiện ở đầu và cuối video */
+  shopName: string;
+  /** Loại sản phẩm, ví dụ "Gia dụng", "Điện", "Nước", "Dụng cụ" */
+  category: string;
+  /** Tên sản phẩm */
+  name: string;
+  /** Câu giới thiệu ngắn, 1 dòng */
+  tagline: string;
+  /**
+   * Ảnh sản phẩm: đặt file vào thư mục public/products/ rồi ghi tên file,
+   * ví dụ "noi-com.png" (nên dùng PNG nền trong suốt).
+   * Để trống thì video dùng biểu tượng `emoji` thay cho ảnh.
+   */
+  image?: string;
+  /** Biểu tượng tạm khi chưa có ảnh */
+  emoji: string;
+  /** 3-4 tính năng nổi bật, mỗi dòng ngắn gọn */
+  features: { icon: string; text: string }[];
+  /** Giá bán, ví dụ "890.000đ" */
+  price: string;
+  /** Giá gốc (gạch ngang), để trống nếu không giảm giá */
+  oldPrice?: string;
+  /** Số điện thoại / Zalo */
+  phone: string;
+  /** Địa chỉ cửa hàng */
+  address: string;
+  /** Màu chủ đạo của video (mã màu) */
+  color: string;
+};

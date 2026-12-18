@@ -1,54 +1,30 @@
-# Remotion video
+# Video giới thiệu sản phẩm
 
-<p align="center">
-  <a href="https://github.com/remotion-dev/logo">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-dark.apng">
-      <img alt="Animated Remotion Logo" src="https://github.com/remotion-dev/logo/raw/main/animated-logo-banner-light.gif">
-    </picture>
-  </a>
-</p>
+Mỗi sản phẩm (nồi cơm điện, bóng đèn, máy khoan, ống nước...) thành một video
+dọc 9:16, dài 15 giây, hợp với TikTok, Facebook Reels, YouTube Shorts, Zalo.
+Tất cả dùng chung một mẫu, chỉ khác thông tin sản phẩm.
 
-Welcome to your Remotion project!
+Video gồm 4 cảnh: tên cửa hàng và tên sản phẩm → ảnh sản phẩm → điểm nổi bật
+→ giá và thông tin liên hệ.
 
-## Commands
+## Thêm một sản phẩm
 
-**Install Dependencies**
+1. Mở `src/products.ts`, chép một mục có sẵn rồi sửa: `id` (không dấu,
+   không khoảng trắng, ví dụ `may-say-toc`), tên, câu giới thiệu, 3-4 tính
+   năng, giá, màu chủ đạo.
+2. Ảnh sản phẩm: chép file vào `public/products/` (nên dùng PNG nền trong
+   suốt), rồi ghi tên file vào ô `image`. Chưa có ảnh thì video dùng biểu
+   tượng `emoji`.
+3. Thông tin cửa hàng (tên, số điện thoại, địa chỉ) sửa một lần ở `SHOP`
+   đầu file.
 
-```console
-npm i --loglevel=error
+## Lệnh
+
+```bash
+npm install          # lần đầu
+npm run dev          # mở trình xem trước trên trình duyệt
+npm run render -- may-say-toc   # render 1 video ra out/may-say-toc.mp4
+npm run render:all   # render tất cả sản phẩm ra thư mục out/
 ```
 
-**Start Preview**
-
-```console
-npm run dev
-```
-
-**Render video**
-
-```console
-npx remotion render
-```
-
-**Upgrade Remotion**
-
-```console
-npx remotion upgrade
-```
-
-## Docs
-
-Get started with Remotion by reading the [fundamentals page](https://www.remotion.dev/docs/the-fundamentals).
-
-## Help
-
-We provide help on our [Discord server](https://discord.gg/6VzzNDwUwV).
-
-## Issues
-
-Found an issue with Remotion? [File an issue here](https://github.com/remotion-dev/remotion/issues/new).
-
-## License
-
-Note that for some entities a company license is needed. [Read the terms here](https://github.com/remotion-dev/remotion/blob/main/LICENSE.md).
+Mẫu video nằm ở `src/ProductVideo.tsx` (thời lượng từng cảnh ở đầu file).
