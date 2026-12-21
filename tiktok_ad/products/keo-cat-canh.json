@@ -1,0 +1,240 @@
+{
+  "_ghi_chu": "Kịch bản quảng cáo TikTok cho kéo cắt cành dùng pin. Mọi thông tin chỉ lấy từ những gì nhìn thấy trong clip (logo LISHEN, pin in chữ 36V MAX LITHIUM, nút nguồn, lưỡi kéo đóng mở) và thông tin cửa hàng có sẵn trong dự án. Chưa có giá nên phần kêu gọi là 'Inbox nhận báo giá'. Ở clip 5 có chữ '600' viết tay trên hộp của sản phẩm khác (không phải giá) nên phần dưới khung được che bằng mask_below.",
+  "output": "output/video_tiktok_quang_cao.mp4",
+  "color": "#00a89d",
+  "accent": "#ffd400",
+  "shop": {
+    "name": "Cửa hàng Kim Long",
+    "contact": "Inbox ngay page",
+    "address": "Xã Lộc Ninh, Tây Ninh"
+  },
+  "voice": {
+    "engine": "edge",
+    "name": "vi-VN-HoaiMyNeural",
+    "rate": "+12%",
+    "pitch": "+0Hz",
+    "pronounce": {
+      "LISHEN": "Li Sen"
+    }
+  },
+  "music": {
+    "file": "public/music/soi-dong.mp3",
+    "start": 3.87,
+    "volume": 0.42
+  },
+  "sfx": {
+    "whoosh": "public/sfx/whoosh.wav",
+    "pop": "public/sfx/pop.wav",
+    "hit": "public/sfx/hit.wav"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "clip",
+      "min_duration": 3.0,
+      "voice": "Cắt cành mà vẫn phải bóp tay đến mỏi nhừ? Xem ngay cây kéo này!",
+      "headline": [
+        "CẮT CÀNH",
+        "KHÔNG MỎI TAY?"
+      ],
+      "headline_style": "hook",
+      "transition": "punch",
+      "shots": [
+        {
+          "clip": "public/clips/keo-cat-canh/4.mp4",
+          "start": 4.4,
+          "length": 1.4,
+          "zoom": [
+            1.55,
+            1.4
+          ],
+          "focus": [
+            0.45,
+            0.4
+          ]
+        },
+        {
+          "clip": "public/clips/keo-cat-canh/5.mp4",
+          "start": 0.2,
+          "length": 1.0,
+          "zoom": [
+            1.2,
+            1.1
+          ],
+          "focus": [
+            0.45,
+            0.5
+          ],
+          "mask_below": 0.765
+        },
+        {
+          "clip": "public/clips/keo-cat-canh/4.mp4",
+          "start": 5.8,
+          "length": 1.2,
+          "zoom": [
+            1.3,
+            1.5
+          ],
+          "focus": [
+            0.45,
+            0.42
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gioi-thieu",
+      "type": "clip",
+      "clip": "public/clips/keo-cat-canh/1.mp4",
+      "start": 0.0,
+      "length": 2.9,
+      "zoom": [
+        1.0,
+        1.18
+      ],
+      "focus": [
+        0.48,
+        0.55
+      ],
+      "voice": "Đây là kéo cắt cành dùng pin LISHEN, có sẵn tại Cửa hàng Kim Long.",
+      "headline": [
+        "KÉO CẮT CÀNH",
+        "DÙNG PIN"
+      ],
+      "badge": "Thương hiệu LISHEN",
+      "transition": "whip"
+    },
+    {
+      "id": "nho-gon",
+      "type": "clip",
+      "clip": "public/clips/keo-cat-canh/2.mp4",
+      "start": 0.2,
+      "length": 3.8,
+      "zoom": [
+        1.1,
+        1.25
+      ],
+      "focus": [
+        0.4,
+        0.55
+      ],
+      "voice": "Thân kéo nhỏ gọn, cầm vừa một tay.",
+      "badge": "Nhỏ gọn · cầm 1 tay",
+      "badge_icon": "hand",
+      "transition": "punch"
+    },
+    {
+      "id": "nut-nguon",
+      "type": "clip",
+      "clip": "public/clips/keo-cat-canh/3.mp4",
+      "start": 0.0,
+      "length": 3.7,
+      "zoom": [
+        1.05,
+        1.3
+      ],
+      "focus": [
+        0.45,
+        0.68
+      ],
+      "voice": "Chỉ cần bật nút nguồn ngay trên thân máy,",
+      "badge": "Bật nút là dùng",
+      "badge_icon": "power",
+      "transition": "punch"
+    },
+    {
+      "id": "thao-tac",
+      "type": "clip",
+      "clip": "public/clips/keo-cat-canh/4.mp4",
+      "start": 3.5,
+      "length": 3.5,
+      "zoom": [
+        1.15,
+        1.35
+      ],
+      "focus": [
+        0.42,
+        0.45
+      ],
+      "voice": "là lưỡi kéo tự đóng mở bằng pin, đỡ tốn sức tay hơn hẳn.",
+      "headline": [
+        "DEMO THỰC TẾ"
+      ],
+      "headline_style": "tag",
+      "badge": "Lưỡi kéo đóng mở bằng pin",
+      "badge_icon": "bolt",
+      "transition": "whip"
+    },
+    {
+      "id": "pin",
+      "type": "clip",
+      "clip": "public/clips/keo-cat-canh/5.mp4",
+      "start": 0.0,
+      "length": 2.5,
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "focus": [
+        0.45,
+        0.45
+      ],
+      "voice": "Pin Lithium 36V MAX, không dây điện, mang ra vườn thoải mái.",
+      "badge": "Pin Lithium 36V MAX",
+      "badge_icon": "battery",
+      "transition": "punch",
+      "mask_below": 0.765,
+      "badge_y": 330,
+      "sub_y": 560
+    },
+    {
+      "id": "uu-diem",
+      "type": "checklist",
+      "background": {
+        "clip": "public/clips/keo-cat-canh/2.mp4",
+        "start": 1.0,
+        "length": 3.0
+      },
+      "title": "VÌ SAO NÊN CHỌN?",
+      "items": [
+        "Nhỏ gọn, cầm 1 tay",
+        "Dùng pin, không vướng dây",
+        "Lưỡi kéo đóng mở bằng pin",
+        "Pin Lithium 36V MAX"
+      ],
+      "voice": "Gọn nhẹ, không vướng dây, tỉa cây, làm vườn nhẹ nhàng hơn mỗi ngày.",
+      "transition": "punch"
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "background": {
+        "clip": "public/clips/keo-cat-canh/1.mp4",
+        "start": 0.0,
+        "length": 2.9
+      },
+      "button": "INBOX NGAY",
+      "sub": "Nhận tư vấn & báo giá",
+      "voice": "Inbox ngay page Cửa hàng Kim Long để được tư vấn và báo giá nhé!",
+      "min_duration": 4.5,
+      "tail": 1.2,
+      "sub_y": 1440
+    }
+  ],
+  "subtitle_keep": [
+    "Cửa hàng Kim Long",
+    "kéo cắt cành",
+    "36V MAX",
+    "Pin Lithium",
+    "nút nguồn",
+    "lưỡi kéo",
+    "bóp tay",
+    "mỏi nhừ",
+    "báo giá",
+    "tư vấn",
+    "nhẹ nhàng",
+    "thoải mái",
+    "thân máy",
+    "nhỏ gọn"
+  ]
+}

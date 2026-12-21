@@ -57,3 +57,12 @@ rồi nhân 30. Hiệu ứng âm thanh tạo bằng `python3 scripts/make-sfx.py
 ```bash
 npm run render -- ghep-keo-cat-canh
 ```
+
+## Video quảng cáo TikTok dựng bằng Python + FFmpeg
+
+`tiktok_ad/build_ad.py` dựng video quảng cáo có thuyết minh tiếng Việt, phụ đề
+và nhạc nền từ một file JSON kịch bản. Xem `tiktok_ad/README.md`.
+
+```bash
+python3 tiktok_ad/build_ad.py tiktok_ad/products/keo-cat-canh.json
+```
