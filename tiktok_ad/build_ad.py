@@ -61,7 +61,8 @@ _FONTS: dict = {}
 def _font(weight, size):
     key = (weight, size)
     if key not in _FONTS:
-        _FONTS[key] = ImageFont.truetype(os.path.join(FONT_DIR, f"BeVietnamPro-{weight}.ttf"), size)
+        fname = "GreatVibes-Regular.ttf" if weight == "Script" else f"BeVietnamPro-{weight}.ttf"
+        _FONTS[key] = ImageFont.truetype(os.path.join(FONT_DIR, fname), size)
     return _FONTS[key]
 
 
@@ -352,6 +353,13 @@ def draw_icon(d: ImageDraw.ImageDraw, kind, cx, cy, size, bg, fg):
         for k in range(3):
             x = cx - 22 * s + k * 15 * s
             d.rectangle((x, cy - 10 * s, x + 10 * s, cy + 10 * s), fill=fg)
+    elif kind == "star":
+        pts = []
+        for k in range(10):
+            ang = -math.pi / 2 + k * math.pi / 5
+            rr = 36 * s if k % 2 == 0 else 15 * s
+            pts.append((cx + rr * math.cos(ang), cy + rr * math.sin(ang)))
+        d.polygon(pts, fill=fg)
     elif kind == "pin":
         d.ellipse((cx - 18 * s, cy - 32 * s, cx + 18 * s, cy + 4 * s), fill=fg)
         d.polygon([(cx - 16 * s, cy - 6 * s), (cx + 16 * s, cy - 6 * s), (cx, cy + 32 * s)], fill=fg)
@@ -509,6 +517,8 @@ class Renderer:
                     acc += x["length"] / tot * s.dur
                     self.shot_cuts.append(s.t0 + acc)
         self.blur_cache = {}
+        self.snow = Snow()
+        self.sparkle = Sparkle(self.accent)
 
     # ---- nền video (clip + zoom + chuyển cảnh)
     def base(self, s: Scene, lt: float, extra_zoom=1.0) -> Image.Image:
@@ -583,6 +593,11 @@ class Renderer:
             img = motion_blur_shift(img, shift)
         frame = img.convert("RGBA")
         frame.alpha_composite(self.overlay)
+        effects = s.cfg.get("effects", self.spec.get("effects", []))
+        if "sparkle" in effects:
+            self.sparkle.draw(frame, t)
+        if "snow" in effects:
+            self.snow.draw(frame, t)
 
         kind = s.cfg["type"]
         if kind == "clip":
@@ -610,7 +625,8 @@ class Renderer:
                 l2 = pill(hl[1], "Black", 104, self.accent + (255,), (15, 15, 15), padx=36, pady=18, radius=18)
                 p2 = clamp((lt - 0.22) / 0.3)
                 wob = math.sin(lt * 7) * 1.2 if lt > 0.6 else 0
-                paste(f, l2, W / 2 + (1 - ease_back(p2)) * 700, HEADLINE_Y + 165, rotate=-3 + wob, alpha=clamp(p2 * 3))
+                paste(f, l2, W / 2 + (1 - ease_back(p2)) * 700, HEADLINE_Y + 165, rotate=-3 + wob, alpha=clamp(p2 * 3),
+                      scale=min(1.0, 1010 / l2.width))
         elif hl and style == "tag":
             tg = self._rec_tag(hl[0])
             p = clamp((lt - 0.1) / 0.3)
@@ -680,20 +696,32 @@ class Renderer:
     # ---- cảnh kêu gọi mua hàng
     def draw_cta(self, f, s: Scene, lt):
         c, shop = s.cfg, self.spec["shop"]
-        small = text_img("CÓ SẴN TẠI", "ExtraBold", 54, (255, 255, 255), stroke=4)
-        name = text_img(shop["name"].upper(), "Black", 100, self.accent, stroke=7)
         p = clamp(lt / 0.3)
-        paste(f, small, W / 2, 250, alpha=clamp(p * 3))
+        script, kicker = c.get("script"), c.get("kicker", "CÓ SẴN TẠI")
+        title_y = 360
+        if script:  # chữ viết tay lớn, ví dụ "Merry Christmas"
+            sc_img = text_img(script, "Script", 170, self.accent, stroke=3, stroke_fill=(60, 20, 0))
+            ps = clamp(lt / 0.5)
+            paste(f, sc_img, W / 2, 270, scale=min(1.0, 1000 / sc_img.width) * (0.7 + 0.3 * ease_out(ps)),
+                  alpha=ps)
+            title_y = 450
+        elif kicker:
+            small = text_img(kicker, "ExtraBold", 54, (255, 255, 255), stroke=4)
+            paste(f, small, W / 2, 250, alpha=clamp(p * 3))
+        name = text_img(c.get("title", shop["name"].upper()), "Black", 100, (255, 255, 255) if script else self.accent,
+                        stroke=7)
         fit = min(1.0, 980 / name.width)
-        paste(f, name, W / 2, 360, scale=(0.4 + 0.6 * ease_back(p)) * fit, alpha=clamp(p * 3))
+        pt = clamp((lt - (0.3 if script else 0)) / 0.3)
+        paste(f, name, W / 2, title_y, scale=(0.4 + 0.6 * ease_back(pt)) * fit, alpha=clamp(pt * 3))
 
         # nút bấm nhịp đập
         btn = pill(c.get("button", "INBOX NGAY"), "Black", 96, self.accent + (255,), (15, 15, 15),
                    padx=70, pady=34)
         q = clamp((lt - 0.35) / 0.35)
         beat = 1 + 0.045 * max(0, math.sin((lt - 0.7) * 2 * math.pi * 1.6)) if lt > 0.7 else 1
-        by = 860
-        paste(f, btn, W / 2, by, scale=(0.3 + 0.7 * ease_back(q)) * beat, alpha=clamp(q * 3))
+        by = c.get("button_y", 860)
+        paste(f, btn, W / 2, by, scale=(0.3 + 0.7 * ease_back(q)) * beat * min(1.0, 980 / btn.width),
+              alpha=clamp(q * 3))
         # mũi tên nhấp nháy chỉ vào nút
         if lt > 0.7:
             d = ImageDraw.Draw(f)
@@ -768,6 +796,65 @@ def floor_mask(y: int, color) -> Image.Image:
         if len(_MASKS) > 200:
             _MASKS.pop(next(iter(_MASKS)))
     return _MASKS[y]
+
+
+class Snow:
+    """Tuyết rơi: nhiều bông tuyết mềm, lớn thì rơi nhanh hơn (tạo chiều sâu)."""
+
+    def __init__(self, n=150, seed=11):
+        rng = np.random.default_rng(seed)
+        self.p = []
+        for _ in range(n):
+            r = float(rng.choice([3, 4, 5, 7, 10, 14], p=[0.25, 0.25, 0.2, 0.15, 0.1, 0.05]))
+            self.p.append(dict(r=r, x=rng.uniform(0, W), y=rng.uniform(0, H), v=40 + r * 14 + rng.uniform(0, 30),
+                               amp=rng.uniform(10, 45), fr=rng.uniform(0.3, 1.1), ph=rng.uniform(0, 6.3)))
+        self.sprites = {}
+
+    def sprite(self, r):
+        if r not in self.sprites:
+            sz = int(r * 4)
+            yy, xx = np.mgrid[0:sz, 0:sz]
+            d = np.sqrt((xx - sz / 2 + 0.5) ** 2 + (yy - sz / 2 + 0.5) ** 2) / r
+            a = np.clip(1.15 - d, 0, 1) ** 1.5 * (0.95 if r < 8 else 0.7)
+            arr = np.zeros((sz, sz, 4), np.uint8)
+            arr[..., :3] = 255
+            arr[..., 3] = (a * 255).astype(np.uint8)
+            self.sprites[r] = Image.fromarray(arr, "RGBA")
+        return self.sprites[r]
+
+    def draw(self, f, t):
+        for q in self.p:
+            y = (q["y"] + q["v"] * t) % (H + 80) - 40
+            x = (q["x"] + 18 * t + q["amp"] * math.sin(q["fr"] * t * 2 * math.pi + q["ph"])) % (W + 60) - 30
+            sp = self.sprite(q["r"])
+            f.alpha_composite(sp, (int(x - sp.width / 2), int(y - sp.height / 2)))
+
+
+class Sparkle:
+    """Ánh sao lấp lánh nhấp nháy ở nhiều vị trí."""
+
+    def __init__(self, color, n=16, seed=5):
+        rng = np.random.default_rng(seed)
+        self.p = [dict(x=rng.uniform(60, W - 60), y=rng.uniform(140, H * 0.75), fr=rng.uniform(0.5, 1.2),
+                       ph=rng.uniform(0, 1), s=rng.uniform(0.5, 1.1)) for _ in range(n)]
+        sz = 120
+        im = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+        glow = Image.new("RGBA", (sz, sz), (0, 0, 0, 0))
+        ImageDraw.Draw(glow).ellipse((sz / 2 - 22, sz / 2 - 22, sz / 2 + 22, sz / 2 + 22), fill=color + (150,))
+        im = Image.alpha_composite(im, glow.filter(ImageFilter.GaussianBlur(12)))
+        d = ImageDraw.Draw(im)
+        c = sz / 2
+        for (dx, dy, L, w) in [(1, 0, 56, 5), (0, 1, 56, 5), (1, 1, 22, 3), (1, -1, 22, 3)]:
+            d.polygon([(c - dx * L, c - dy * L), (c + dy * w, c - dx * w), (c + dx * L, c + dy * L),
+                       (c - dy * w, c + dx * w)], fill=(255, 250, 225, 255))
+        self.star = im
+
+    def draw(self, f, t):
+        for q in self.p:
+            b = max(0.0, math.sin(2 * math.pi * (q["fr"] * t + q["ph"]))) ** 3
+            if b > 0.05:
+                paste(f, self.star, q["x"], q["y"], scale=q["s"] * (0.4 + 0.6 * b), alpha=b,
+                      rotate=t * 40 % 90)
 
 
 def motion_blur_shift(img: Image.Image, shift: float) -> Image.Image:

@@ -1,0 +1,294 @@
+{
+  "_ghi_chu": "Video chúc mừng Giáng sinh và mời ghé Cửa hàng Kim Long, dựng từ 9 clip quay tại cửa hàng (cây thông, đồ trang trí, kệ quạt và dụng cụ). Không nêu giá hay khuyến mãi. Nhạc Jingle Bells do scripts/make-jingle.py tự phối.",
+  "output": "output/video_noel.mp4",
+  "color": "#c1121f",
+  "accent": "#ffd166",
+  "effects": [
+    "snow"
+  ],
+  "shop": {
+    "name": "Cửa hàng Kim Long",
+    "contact": "Inbox ngay page",
+    "address": "Xã Lộc Ninh, Tây Ninh"
+  },
+  "voice": {
+    "engine": "edge",
+    "name": "vi-VN-NamMinhNeural",
+    "rate": "+6%",
+    "pitch": "+0Hz",
+    "pronounce": {
+      "Noel": "Nô en"
+    }
+  },
+  "subtitle_keep": [
+    "Cửa hàng Kim Long",
+    "Giáng sinh",
+    "cây thông",
+    "người tuyết",
+    "quả châu",
+    "không khí Noel",
+    "đồ gia dụng",
+    "đồ làm vườn",
+    "an lành",
+    "quý khách",
+    "cuối năm",
+    "trang hoàng",
+    "lộng lẫy",
+    "Chuông vàng",
+    "sửa chữa",
+    "bày sẵn",
+    "hạnh phúc",
+    "rộn ràng",
+    "năm nay",
+    "ngôi sao",
+    "lấp lánh",
+    "ấm áp",
+    "lễ hội"
+  ],
+  "music": {
+    "file": "public/music/jingle-bells.mp3",
+    "start": 0.0,
+    "volume": 0.42
+  },
+  "sfx": {
+    "whoosh": "public/sfx/whoosh.wav",
+    "pop": "public/sfx/pop.wav",
+    "hit": "public/sfx/hit.wav"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "clip",
+      "effects": [
+        "snow",
+        "sparkle"
+      ],
+      "shots": [
+        {
+          "clip": "public/clips/noel/4.mp4",
+          "start": 0.3,
+          "length": 1.4,
+          "zoom": [
+            1.3,
+            1.15
+          ],
+          "focus": [
+            0.5,
+            0.35
+          ]
+        },
+        {
+          "clip": "public/clips/noel/3.mp4",
+          "start": 3.0,
+          "length": 1.3,
+          "zoom": [
+            1.25,
+            1.1
+          ],
+          "focus": [
+            0.62,
+            0.62
+          ]
+        },
+        {
+          "clip": "public/clips/noel/1.mp4",
+          "start": 0.0,
+          "length": 1.3,
+          "zoom": [
+            1.1,
+            1.25
+          ],
+          "focus": [
+            0.5,
+            0.5
+          ]
+        }
+      ],
+      "min_duration": 3.0,
+      "voice": "Noel năm nay, bạn đã ghé Cửa hàng Kim Long chưa?",
+      "headline": [
+        "NOEL NÀY",
+        "GHÉ KIM LONG CHƯA?"
+      ],
+      "headline_style": "hook",
+      "transition": "punch"
+    },
+    {
+      "id": "cay-thong",
+      "type": "clip",
+      "clip": "public/clips/noel/1.mp4",
+      "start": 1.0,
+      "length": 4.6,
+      "zoom": [
+        1.0,
+        1.1
+      ],
+      "focus": [
+        0.5,
+        0.45
+      ],
+      "voice": "Cây thông Giáng sinh đã được trang hoàng lộng lẫy ngay tại cửa hàng.",
+      "headline": [
+        "GIÁNG SINH",
+        "RỘN RÀNG"
+      ],
+      "transition": "whip"
+    },
+    {
+      "id": "trang-tri",
+      "type": "clip",
+      "shots": [
+        {
+          "clip": "public/clips/noel/2.mp4",
+          "start": 1.2,
+          "length": 3.2,
+          "zoom": [
+            1.05,
+            1.18
+          ],
+          "focus": [
+            0.5,
+            0.5
+          ]
+        },
+        {
+          "clip": "public/clips/noel/3.mp4",
+          "start": 1.6,
+          "length": 3.6,
+          "zoom": [
+            1.05,
+            1.15
+          ],
+          "focus": [
+            0.55,
+            0.6
+          ]
+        }
+      ],
+      "voice": "Chuông vàng, người tuyết, quả châu đỏ, đâu đâu cũng rộn ràng không khí Noel.",
+      "badge": "Ngập tràn không khí Noel",
+      "badge_icon": "star",
+      "transition": "punch"
+    },
+    {
+      "id": "ngoi-sao",
+      "type": "clip",
+      "effects": [
+        "snow",
+        "sparkle"
+      ],
+      "clip": "public/clips/noel/4.mp4",
+      "start": 0.4,
+      "length": 4.3,
+      "zoom": [
+        1.0,
+        1.15
+      ],
+      "focus": [
+        0.5,
+        0.35
+      ],
+      "voice": "Ngôi sao vàng lấp lánh trên đỉnh, mùa lễ hội thật ấm áp.",
+      "badge": "Lung linh sắc Noel",
+      "badge_icon": "star",
+      "transition": "whip"
+    },
+    {
+      "id": "cua-hang",
+      "type": "clip",
+      "clip": "public/clips/noel/6.mp4",
+      "start": 2.0,
+      "length": 6.5,
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "voice": "Ghé chơi, ngắm cây thông, tiện xem quạt và đồ gia dụng cho cả nhà.",
+      "badge": "Quạt · Đồ gia dụng",
+      "badge_icon": "check",
+      "transition": "whip"
+    },
+    {
+      "id": "dung-cu",
+      "type": "clip",
+      "shots": [
+        {
+          "clip": "public/clips/noel/7.mp4",
+          "start": 0.5,
+          "length": 2.4,
+          "zoom": [
+            1.05,
+            1.15
+          ],
+          "focus": [
+            0.45,
+            0.5
+          ]
+        },
+        {
+          "clip": "public/clips/noel/8.mp4",
+          "start": 2.0,
+          "length": 2.6,
+          "zoom": [
+            1.0,
+            1.12
+          ],
+          "focus": [
+            0.5,
+            0.45
+          ]
+        },
+        {
+          "clip": "public/clips/noel/9.mp4",
+          "start": 0.5,
+          "length": 2.4,
+          "zoom": [
+            1.05,
+            1.15
+          ],
+          "focus": [
+            0.45,
+            0.5
+          ]
+        }
+      ],
+      "voice": "Dụng cụ sửa chữa, đồ làm vườn cũng bày sẵn, chọn quà cuối năm thật dễ.",
+      "badge": "Dụng cụ · Đồ làm vườn",
+      "badge_icon": "check",
+      "transition": "punch"
+    },
+    {
+      "id": "loi-chuc",
+      "type": "cta",
+      "effects": [
+        "snow",
+        "sparkle"
+      ],
+      "background": {
+        "clip": "public/clips/noel/5.mp4",
+        "start": 0.0,
+        "length": 3.1
+      },
+      "zoom": [
+        1.0,
+        1.12
+      ],
+      "focus": [
+        0.5,
+        0.5
+      ],
+      "script": "Merry Christmas",
+      "title": "CỬA HÀNG KIM LONG",
+      "button": "GHÉ CHƠI NOEL NHÉ!",
+      "button_y": 900,
+      "sub": "Inbox page để được tư vấn",
+      "voice": "Cửa hàng Kim Long kính chúc quý khách một mùa Giáng sinh an lành và hạnh phúc!",
+      "min_duration": 5.0,
+      "tail": 1.5
+    }
+  ]
+}

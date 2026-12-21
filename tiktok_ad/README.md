@@ -63,11 +63,21 @@ clip ngắn hơn lời đọc sẽ tự quay chậm lại.
 | `transition` | chuyển sang cảnh sau: `punch` (zoom giật) hoặc `whip` (lia ngang) |
 | `min_duration` | độ dài tối thiểu (giây) |
 
+Hiệu ứng thêm lên hình: `"effects": ["snow", "sparkle"]` (tuyết rơi, ánh sao
+lấp lánh), đặt cho cả video ở đầu file JSON hoặc cho riêng từng cảnh.
+
 `"type": "checklist"`: nền là clip làm mờ, tiêu đề `title` và danh sách
 `items` hiện lần lượt.
 
 `"type": "cta"`: cảnh kêu gọi mua hàng với tên cửa hàng, nút `button`, dòng
-`sub` và địa chỉ; `tail` là số giây giữ lại cuối video.
+`sub` và địa chỉ; `tail` là số giây giữ lại cuối video. Tùy chọn: `script`
+(chữ viết tay lớn, ví dụ "Merry Christmas"), `kicker`, `title`, `button_y`.
+
+## Các video mẫu
+
+- `products/keo-cat-canh.json`: quảng cáo kéo cắt cành dùng pin
+- `products/noel-kim-long.json`: chúc mừng Giáng sinh, mời ghé cửa hàng (giọng
+  nam, tuyết rơi, nhạc Jingle Bells do `scripts/make-jingle.py` tự phối)
 
 ## Lưu ý nội dung
 
