@@ -517,11 +517,22 @@ class Renderer:
                     acc += x["length"] / tot * s.dur
                     self.shot_cuts.append(s.t0 + acc)
         self.blur_cache = {}
+        self.clean = False
+        self.layout = spec.get("layout", {})
+        self.framed = self.layout.get("mode") == "framed"
+        self.headline_y = self.layout.get("headline_y", HEADLINE_Y)
+        self.panel_deco = {}
+        self.bg_tint = Image.new("RGB", (W, H), tuple(int(v * 0.3) for v in self.color))
+        yy = np.linspace(0, 1, H)[:, None]
+        a = (0.25 + 0.35 * np.clip((0.4 - yy) / 0.4, 0, 1)) * np.ones((1, W))
+        arr = np.zeros((H, W, 4), np.uint8)
+        arr[..., 3] = (a * 255).astype(np.uint8)
+        self.bg_overlay = Image.fromarray(arr, "RGBA")
         self.snow = Snow()
         self.sparkle = Sparkle(self.accent)
 
     # ---- nền video (clip + zoom + chuyển cảnh)
-    def base(self, s: Scene, lt: float, extra_zoom=1.0) -> Image.Image:
+    def base(self, s: Scene, lt: float, extra_zoom=1.0, size=(W, H)) -> Image.Image:
         shots = s.shots
         tot = sum(x["length"] for x in shots)
         acc = 0.0
@@ -543,15 +554,21 @@ class Renderer:
         rd = s.readers[k]
         speed = clamp(sh["length"] / sd, 0.55, 1.0)  # quay chậm nếu clip ngắn hơn cảnh
         img = rd.get(int(st * speed * FPS))
+        self.last_src = img
         z0, z1 = sh.get("zoom", [1.0, 1.15])
         p = ease_in_out(st / sd)
         z = (z0 + (z1 - z0) * p) * extra_zoom
         fx, fy = sh.get("focus", [0.5, 0.5])
-        cw, ch = W / z, H / z
+        aspect = size[0] / size[1]
+        ch = H / z
+        cw = ch * aspect
+        if cw > W / z:  # khung ngang hơn 9:16: cắt bớt chiều cao
+            cw = W / z
+            ch = cw / aspect
         x0 = clamp(fx * W - cw / 2, 0, W - cw)
         y0 = clamp(fy * H - ch / 2, 0, H - ch)
-        img = img.resize((W, H), Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
-        if "mask_below" in sh:  # che phần dưới khung (đồ vật không liên quan)
+        img = img.resize(size, Image.BILINEAR, box=(x0, y0, x0 + cw, y0 + ch))
+        if "mask_below" in sh and size == (W, H):  # che phần dưới khung (đồ vật không liên quan)
             yb = (sh["mask_below"] * H - y0) * z
             img = img.convert("RGBA")
             img.alpha_composite(floor_mask(int(yb), self.color))
@@ -560,6 +577,37 @@ class Renderer:
             img = img.resize((W // 6, H // 6), Image.BILINEAR).filter(ImageFilter.GaussianBlur(3)).resize((W, H), Image.BILINEAR)
             img = Image.blend(img, Image.new("RGB", (W, H), (8, 20, 24)), 0.45)
         return img
+
+    def framed_base(self, s: Scene, lt, extra_zoom, shift) -> Image.Image:
+        """Bố cục khung: video nằm trong khung viền, chữ ở dải nền mờ phía trên (không đè lên hình)."""
+        x0, y0, x1, y1 = s.cfg.get("panel", self.layout["panel"])
+        pw, ph = x1 - x0, y1 - y0
+        panel = self.base(s, lt, extra_zoom, size=(pw, ph))
+        if abs(shift) > 1:
+            panel = motion_blur_shift(panel, shift * pw / W)
+        # nền: chính khung hình đó, làm mờ và phủ màu tối
+        bg = self.last_src.resize((W // 12, H // 12), Image.BILINEAR).filter(ImageFilter.GaussianBlur(2))
+        bg = bg.resize((W, H), Image.BILINEAR)
+        bg = Image.blend(bg, self.bg_tint, 0.62).convert("RGBA")
+        bg.alpha_composite(self.bg_overlay)
+        key = (pw, ph)
+        if key not in self.panel_deco:
+            r = self.layout.get("radius", 40)
+            mask = Image.new("L", (pw, ph), 0)
+            ImageDraw.Draw(mask).rounded_rectangle((0, 0, pw - 1, ph - 1), r, fill=255)
+            m = 40
+            sh = Image.new("RGBA", (pw + 2 * m, ph + 2 * m), (0, 0, 0, 0))
+            ImageDraw.Draw(sh).rounded_rectangle((m, m + 12, m + pw, m + ph + 12), r, fill=(0, 0, 0, 160))
+            sh = sh.filter(ImageFilter.GaussianBlur(16))
+            border = Image.new("RGBA", (pw + 16, ph + 16), (0, 0, 0, 0))
+            ImageDraw.Draw(border).rounded_rectangle((0, 0, pw + 15, ph + 15), r + 8, outline=self.accent + (255,),
+                                                     width=7)
+            self.panel_deco[key] = (mask, sh, border)
+        mask, sh, border = self.panel_deco[key]
+        bg.alpha_composite(sh, (x0 - 40, y0 - 40))
+        bg.paste(panel, (x0, y0), mask)
+        bg.alpha_composite(border, (x0 - 8, y0 - 8))
+        return bg
 
     def frame(self, t: float) -> Image.Image:
         si = max(i for i, s in enumerate(self.scenes) if s.t0 <= t or i == 0)
@@ -588,11 +636,14 @@ class Renderer:
                 flash = max(flash, 0.5 * (1 - d / 0.12))
                 extra_zoom *= 1 + 0.12 * (1 - ease_out(d / 0.12))
 
-        img = self.base(s, lt, extra_zoom)
-        if abs(shift) > 1:
-            img = motion_blur_shift(img, shift)
-        frame = img.convert("RGBA")
-        frame.alpha_composite(self.overlay)
+        if self.framed:
+            frame = self.framed_base(s, lt, extra_zoom, shift)
+        else:
+            img = self.base(s, lt, extra_zoom)
+            if abs(shift) > 1:
+                img = motion_blur_shift(img, shift)
+            frame = img.convert("RGBA")
+            frame.alpha_composite(self.overlay)
         effects = s.cfg.get("effects", self.spec.get("effects", []))
         if "sparkle" in effects:
             self.sparkle.draw(frame, t)
@@ -600,6 +651,8 @@ class Renderer:
             self.snow.draw(frame, t)
 
         kind = s.cfg["type"]
+        if self.clean:  # chỉ hình nền, dùng để xem chỗ trống đặt chữ
+            return frame.convert("RGB")
         if kind == "clip":
             self.draw_clip_texts(frame, s, lt)
         elif kind == "checklist":
@@ -617,6 +670,7 @@ class Renderer:
         c = s.cfg
         hl = c.get("headline")
         style = c.get("headline_style", "default")
+        HEADLINE_Y = c.get("headline_y", self.headline_y)  # noqa: N806
         if hl and style == "hook":
             l1 = text_img(hl[0], "Black", 124, (255, 255, 255), stroke=7)
             p = clamp(lt / 0.28)
@@ -644,7 +698,7 @@ class Renderer:
                 p2 = clamp((lt - 0.25) / 0.3)
                 paste(f, l2, W / 2, HEADLINE_Y + 150, scale=0.4 + 0.6 * ease_back(p2), alpha=clamp(p2 * 4))
         b = c.get("badge")
-        by = c.get("badge_y", BADGE_Y)
+        by = c.get("badge_y", self.layout.get("badge_y", BADGE_Y))
         if b:
             bi = pill(b, "ExtraBold", 58, (255, 255, 255, 245), (20, 20, 20), padx=38, pady=22,
                       icon=c.get("badge_icon", "check"), icon_bg=self.color + (255,))
@@ -698,13 +752,13 @@ class Renderer:
         c, shop = s.cfg, self.spec["shop"]
         p = clamp(lt / 0.3)
         script, kicker = c.get("script"), c.get("kicker", "CÓ SẴN TẠI")
-        title_y = 360
+        title_y = c.get("title_y", 360)
         if script:  # chữ viết tay lớn, ví dụ "Merry Christmas"
             sc_img = text_img(script, "Script", 170, self.accent, stroke=3, stroke_fill=(60, 20, 0))
             ps = clamp(lt / 0.5)
-            paste(f, sc_img, W / 2, 270, scale=min(1.0, 1000 / sc_img.width) * (0.7 + 0.3 * ease_out(ps)),
+            paste(f, sc_img, W / 2, c.get("script_y", 270), scale=min(1.0, 1000 / sc_img.width) * (0.7 + 0.3 * ease_out(ps)),
                   alpha=ps)
-            title_y = 450
+            title_y = c.get("title_y", 450)
         elif kicker:
             small = text_img(kicker, "ExtraBold", 54, (255, 255, 255), stroke=4)
             paste(f, small, W / 2, 250, alpha=clamp(p * 3))
@@ -723,7 +777,7 @@ class Renderer:
         paste(f, btn, W / 2, by, scale=(0.3 + 0.7 * ease_back(q)) * beat * min(1.0, 980 / btn.width),
               alpha=clamp(q * 3))
         # mũi tên nhấp nháy chỉ vào nút
-        if lt > 0.7:
+        if lt > 0.7 and c.get("arrows", True):
             d = ImageDraw.Draw(f)
             for k in range(3):
                 on = (int((lt - 0.7) * 6) - k) % 3 == 0
@@ -732,18 +786,18 @@ class Renderer:
                 d.line([(W / 2 - 46, y), (W / 2, y + 32), (W / 2 + 46, y)], fill=col, width=12, joint="curve")
         sub = text_img(c.get("sub", "Nhận tư vấn & báo giá"), "ExtraBold", 62, (255, 255, 255), stroke=5)
         r = clamp((lt - 0.6) / 0.3)
-        paste(f, sub, W / 2, by + 135, alpha=r, scale=0.8 + 0.2 * ease_out(r))
+        paste(f, sub, W / 2, by + c.get("sub_offset", 135), alpha=r, scale=0.8 + 0.2 * ease_out(r))
         addr = pill(shop["address"], "Bold", 46, (0, 0, 0, 165), (255, 255, 255), padx=30, pady=16,
                     icon="pin", icon_bg=self.color + (255,))
         r2 = clamp((lt - 0.85) / 0.3)
-        paste(f, addr, W / 2, by + 228, alpha=r2)
+        paste(f, addr, W / 2, by + c.get("addr_offset", 228), alpha=r2)
 
     # ---- phụ đề tô sáng từng chữ
     def draw_subs(self, f, t):
-        sy = SUB_Y
+        sy = self.layout.get("sub_y", SUB_Y)
         for s in self.scenes:
             if s.t0 <= t < s.t1:
-                sy = s.cfg.get("sub_y", SUB_Y)
+                sy = s.cfg.get("sub_y", sy)
         for ch in self.subs:
             if ch["start"] <= t < ch["end"]:
                 break
@@ -955,6 +1009,7 @@ def main():
     ap.add_argument("--tts", choices=["edge", "none"], help="bộ đọc thuyết minh (mặc định theo JSON)")
     ap.add_argument("--out", help="đường dẫn video xuất ra (mặc định theo JSON)")
     ap.add_argument("--stills", help="chỉ xuất ảnh xem thử tại các giây, ví dụ 0.5,4,12")
+    ap.add_argument("--clean", action="store_true", help="ảnh xem thử không có chữ (để chọn chỗ đặt chữ)")
     args = ap.parse_args()
 
     spec = json.load(open(args.spec, encoding="utf-8"))
@@ -973,6 +1028,7 @@ def main():
         for t in [float(x) for x in args.stills.split(",")]:
             # khung hình đọc tuần tự: tạo renderer mới cho mỗi ảnh
             r2 = Renderer(spec, plan(spec, engine))
+            r2.clean = args.clean
             p = os.path.join(os.path.dirname(out), f"still_{t:05.2f}.jpg")
             r2.frame(t).save(p, quality=90)
             print("Ảnh:", p)

@@ -63,6 +63,12 @@ clip ngắn hơn lời đọc sẽ tự quay chậm lại.
 | `transition` | chuyển sang cảnh sau: `punch` (zoom giật) hoặc `whip` (lia ngang) |
 | `min_duration` | độ dài tối thiểu (giây) |
 
+Bố cục khung (chữ không đè lên hình): thêm vào đầu file JSON
+`"layout": {"mode": "framed", "panel": [40, 640, 1040, 1880], "headline_y": 230, "badge_y": 320, "sub_y": 500}`.
+Video nằm trong khung viền `panel` (x trái, y trên, x phải, y dưới), tiêu đề và phụ đề ở dải
+nền mờ phía trên. Mỗi cảnh có thể đổi riêng `panel`, `headline_y`, `badge_y`, `sub_y`.
+Xem chỗ trống trước khi đặt chữ: `--stills 1,5,9 --clean` (ảnh không có chữ).
+
 Hiệu ứng thêm lên hình: `"effects": ["snow", "sparkle"]` (tuyết rơi, ánh sao
 lấp lánh), đặt cho cả video ở đầu file JSON hoặc cho riêng từng cảnh.
 

@@ -1,5 +1,5 @@
 {
-  "_ghi_chu": "Video chúc mừng Giáng sinh và mời ghé Cửa hàng Kim Long, dựng từ 9 clip quay tại cửa hàng (cây thông, đồ trang trí, kệ quạt và dụng cụ). Không nêu giá hay khuyến mãi. Nhạc Jingle Bells do scripts/make-jingle.py tự phối.",
+  "_ghi_chu": "Video chúc mừng Giáng sinh và mời ghé Cửa hàng Kim Long, dựng từ 9 clip quay tại cửa hàng (cây thông, đồ trang trí, kệ quạt và dụng cụ). Không nêu giá hay khuyến mãi. Nhạc Jingle Bells do scripts/make-jingle.py tự phối. Bố cục khung (layout framed): video nằm trong khung viền vàng, chữ ở dải phía trên nên không đè lên cây thông.",
   "output": "output/video_noel.mp4",
   "color": "#c1121f",
   "accent": "#ffd166",
@@ -111,7 +111,8 @@
         "GHÉ KIM LONG CHƯA?"
       ],
       "headline_style": "hook",
-      "transition": "punch"
+      "transition": "punch",
+      "sub_y": 560
     },
     {
       "id": "cay-thong",
@@ -132,7 +133,8 @@
         "GIÁNG SINH",
         "RỘN RÀNG"
       ],
-      "transition": "whip"
+      "transition": "whip",
+      "sub_y": 560
     },
     {
       "id": "trang-tri",
@@ -284,11 +286,36 @@
       "script": "Merry Christmas",
       "title": "CỬA HÀNG KIM LONG",
       "button": "GHÉ CHƠI NOEL NHÉ!",
-      "button_y": 900,
+      "button_y": 1305,
       "sub": "Inbox page để được tư vấn",
       "voice": "Cửa hàng Kim Long kính chúc quý khách một mùa Giáng sinh an lành và hạnh phúc!",
       "min_duration": 5.0,
-      "tail": 1.5
+      "tail": 1.5,
+      "panel": [
+        90,
+        520,
+        990,
+        1200
+      ],
+      "script_y": 185,
+      "title_y": 320,
+      "sub_y": 435,
+      "arrows": false,
+      "sub_offset": 110,
+      "addr_offset": 195
     }
-  ]
+  ],
+  "layout": {
+    "mode": "framed",
+    "panel": [
+      40,
+      640,
+      1040,
+      1880
+    ],
+    "radius": 40,
+    "headline_y": 230,
+    "badge_y": 320,
+    "sub_y": 500
+  }
 }
