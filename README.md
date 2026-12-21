@@ -42,3 +42,18 @@ Muốn dùng bài khác: chép file mp3 vào `public/music/`, rồi sửa `music
 `SHOP` (cho mọi video) hoặc ghi `music` riêng cho một sản phẩm. Chỉ dùng
 nhạc bạn có quyền sử dụng (nhạc miễn phí bản quyền hoặc đã mua), vì
 TikTok/Facebook có thể tắt tiếng hoặc gỡ video dùng nhạc có bản quyền.
+
+## Video ghép từ clip quay thật
+
+`src/montage/` ghép nhiều clip điện thoại thành một video kiểu TikTok review:
+zoom giật và chớp sáng mỗi lần chuyển cảnh, tiếng vút, phụ đề vàng bật từng
+chữ, chữ nổi bật phía trên, màn kết thông tin cửa hàng, nhạc nền.
+
+Thêm video mới: chép clip vào `public/clips/<tên>/`, rồi khai báo trong
+`src/montage/montages.ts` (thứ tự clip, độ dài tính bằng frame, phụ đề, chữ
+nổi bật). Xem độ dài clip: `ffprobe -v error -show_entries format=duration clip.mp4`
+rồi nhân 30. Hiệu ứng âm thanh tạo bằng `python3 scripts/make-sfx.py`.
+
+```bash
+npm run render -- ghep-keo-cat-canh
+```
