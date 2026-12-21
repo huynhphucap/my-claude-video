@@ -578,6 +578,29 @@ class Renderer:
             img = Image.blend(img, Image.new("RGB", (W, H), (8, 20, 24)), 0.45)
         return img
 
+    def drop_base(self, s: Scene, lt, extra_zoom, shift) -> Image.Image:
+        """Video tràn ngang màn hình nhưng dời xuống `drop` px; phía trên là nền mờ hòa vào video,
+        chữ đặt ở đó nên không đè lên vật chính. `fade_bottom`: từ y này video mờ dần vào nền."""
+        drop = int(s.cfg.get("drop", self.layout.get("drop", 400)))
+        fb = s.cfg.get("fade_bottom", self.layout.get("fade_bottom"))
+        img = self.base(s, lt, extra_zoom)
+        if abs(shift) > 1:
+            img = motion_blur_shift(img, shift)
+        bg = self.last_src.resize((W // 12, H // 12), Image.BILINEAR).filter(ImageFilter.GaussianBlur(2))
+        bg = bg.resize((W, H), Image.BILINEAR)
+        bg = Image.blend(bg, self.bg_tint, 0.55).convert("RGBA")
+        bg.alpha_composite(self.bg_overlay)
+        key = ("drop", drop, fb)
+        if key not in self.panel_deco:
+            yy = np.arange(H - drop, dtype=np.float32)[:, None]
+            feather = 170
+            a = np.clip(yy / feather, 0, 1) ** 1.3
+            if fb:
+                a = np.minimum(a, np.clip((fb - drop + 120 - yy) / 160, 0, 1))
+            self.panel_deco[key] = Image.fromarray((np.broadcast_to(a, (H - drop, W)) * 255).astype(np.uint8), "L")
+        bg.paste(img.crop((0, 0, W, H - drop)), (0, drop), self.panel_deco[key])
+        return bg
+
     def framed_base(self, s: Scene, lt, extra_zoom, shift) -> Image.Image:
         """Bố cục khung: video nằm trong khung viền, chữ ở dải nền mờ phía trên (không đè lên hình)."""
         x0, y0, x1, y1 = s.cfg.get("panel", self.layout["panel"])
@@ -636,7 +659,9 @@ class Renderer:
                 flash = max(flash, 0.5 * (1 - d / 0.12))
                 extra_zoom *= 1 + 0.12 * (1 - ease_out(d / 0.12))
 
-        if self.framed:
+        if self.layout.get("mode") == "drop":
+            frame = self.drop_base(s, lt, extra_zoom, shift)
+        elif self.framed:
             frame = self.framed_base(s, lt, extra_zoom, shift)
         else:
             img = self.base(s, lt, extra_zoom)

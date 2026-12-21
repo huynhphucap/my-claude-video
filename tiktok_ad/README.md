@@ -69,6 +69,12 @@ Video nằm trong khung viền `panel` (x trái, y trên, x phải, y dưới), 
 nền mờ phía trên. Mỗi cảnh có thể đổi riêng `panel`, `headline_y`, `badge_y`, `sub_y`.
 Xem chỗ trống trước khi đặt chữ: `--stills 1,5,9 --clean` (ảnh không có chữ).
 
+Bố cục "dời hình" (video vẫn tràn ngang, chữ không đè lên hình): thêm
+`"layout": {"mode": "drop", "drop": 360, "headline_y": 215, "badge_y": 275, "sub_y": 425}`.
+Video được dời xuống `drop` px, phía trên là nền mờ hòa vào video để đặt chữ; phần bị
+cắt ở đáy là chỗ TikTok hiện chú thích. Mỗi cảnh có thể đổi riêng `drop`, `fade_bottom`
+(từ y này video mờ dần, dành chỗ cho nút bấm ở cảnh kết), `headline_y`, `badge_y`, `sub_y`.
+
 Hiệu ứng thêm lên hình: `"effects": ["snow", "sparkle"]` (tuyết rơi, ánh sao
 lấp lánh), đặt cho cả video ở đầu file JSON hoặc cho riêng từng cảnh.
 
