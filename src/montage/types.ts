@@ -1,6 +1,8 @@
 export type MontageClip = {
   /** Đường dẫn trong public/, ví dụ "clips/keo-cat-canh/1.mp4" */
   file: string;
+  /** Bỏ qua bao nhiêu frame đầu clip (để lấy một đoạn giữa clip) */
+  trimBefore?: number;
   /** Độ dài clip tính bằng frame (30 frame = 1 giây) */
   frames: number;
   /** Phụ đề: `at` là frame bắt đầu hiện, tính từ đầu clip */

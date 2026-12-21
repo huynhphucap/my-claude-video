@@ -142,9 +142,10 @@ const Flash: React.FC<{ warm: boolean }> = ({ warm }) => {
 
 const ClipScene: React.FC<{
   src: string;
+  trimBefore: number;
   frames: number;
   volume: number;
-}> = ({ src, frames, volume }) => {
+}> = ({ src, trimBefore, frames, volume }) => {
   const frame = useCurrentFrame();
   const punch = usePop(0, 14);
   // Zoom giật lúc vào cảnh + zoom chậm suốt cảnh
@@ -154,6 +155,7 @@ const ClipScene: React.FC<{
     <AbsoluteFill style={{ backgroundColor: "black", overflow: "hidden" }}>
       <OffthreadVideo
         src={src}
+        trimBefore={trimBefore}
         volume={volume}
         style={{
           width: "100%",
@@ -274,9 +276,14 @@ export const Montage: React.FC<{ m: MontageData }> = ({ m }) => {
   return (
     <AbsoluteFill style={{ fontFamily, backgroundColor: "black" }}>
       {m.clips.map((c, i) => (
-        <Sequence key={c.file} from={starts[i]} durationInFrames={c.frames}>
+        <Sequence
+          key={`${c.file}-${i}`}
+          from={starts[i]}
+          durationInFrames={c.frames}
+        >
           <ClipScene
             src={staticFile(c.file)}
+            trimBefore={c.trimBefore ?? 0}
             frames={c.frames}
             volume={m.clipVolume}
           />
@@ -316,7 +323,7 @@ export const Montage: React.FC<{ m: MontageData }> = ({ m }) => {
           <Audio src={staticFile("sfx/whoosh.wav")} volume={0.6} />
         </Sequence>
       ))}
-      <Sequence >
+      <Sequence>
         <Audio src={staticFile("sfx/hit.wav")} volume={0.7} />
       </Sequence>
       <Sequence from={endStart}>

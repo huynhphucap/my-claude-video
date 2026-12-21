@@ -15,7 +15,7 @@ export const montages: MontageData[] = [
     music: "soi-dong.mp3",
     musicVolume: 0.65,
     // Bỏ đoạn dạo đầu nhẹ; canh để nhạc bùng lên đúng lúc hiện màn kết
-    musicStartSec: 4.86,
+    musicStartSec: 10.93,
     clipVolume: 0.35,
     clips: [
       {
@@ -28,13 +28,15 @@ export const montages: MontageData[] = [
         ],
       },
       {
-        file: "clips/keo-cat-canh/2.mp4",
-        frames: 182,
-        badge: { text: "Nhỏ gọn", at: 20 },
+        // Clip 4, đoạn 0–3,5 giây: cầm kéo, lưỡi đang mở
+        // (clip 2 bị bỏ vì lưỡi kéo không mở ra khi bấm)
+        file: "clips/keo-cat-canh/4.mp4",
+        trimBefore: 0,
+        frames: 105,
+        badge: { text: "Nhỏ gọn", at: 15 },
         captions: [
           { text: "Cầm gọn trong một tay", at: 0 },
-          { text: "Thao tác đơn giản", at: 70 },
-          { text: "Ai cũng dùng được", at: 125 },
+          { text: "Thao tác đơn giản", at: 55 },
         ],
       },
       {
@@ -47,13 +49,14 @@ export const montages: MontageData[] = [
         ],
       },
       {
+        // Clip 4, đoạn 3,5–7 giây: lưỡi kéo đóng mở
         file: "clips/keo-cat-canh/4.mp4",
-        frames: 211,
+        trimBefore: 105,
+        frames: 106,
         badge: { text: "Cắt nhanh", at: 15 },
         captions: [
           { text: "Lưỡi kéo đóng mở liên tục", at: 0 },
-          { text: "Cắt cành nhanh gọn", at: 75 },
-          { text: "Làm vườn đỡ vất vả", at: 145 },
+          { text: "Cắt cành nhanh gọn", at: 55 },
         ],
       },
       {
